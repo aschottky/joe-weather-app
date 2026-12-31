@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Joe Weather — Design tokens & shared styles
+   Ported from the approved handoff.
+   Keep these tokens as the single source of truth; don't hardcode hex
+   values in page-level CSS. Fonts are linked in index.html.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Colors (from the handoff) */
+  --ink: #12201b;          /* primary text */
+  --paper: #faf6ee;        /* page background */
+  --amber: #f2a33d;        /* accent / "golden" warm */
+  --coral: #f0603f;        /* accent gradient partner */
+  --teal: #0e8f76;         /* "solid" tier */
+  --slate: #5b6670;        /* "meh" tier */
+  --sand: #d9d2bf;         /* "skip" tier / disabled */
+  --muted: #6b756e;        /* secondary text */
+  --card-border: #ece5d3;
+  --white: #ffffff;
+
+  /* Added for screens the handoff didn't cover */
+  --sand-ink: #a79f8a;                      /* text on disabled sand */
+  --scrim: rgba(6, 14, 11, 0.92);           /* photo scrims (bottom) */
+  --scrim-soft: rgba(6, 14, 11, 0.15);      /* photo scrims (top) */
+  --glass: rgba(255, 255, 255, 0.14);       /* buttons/tags on photos */
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --amber-wash: rgba(242, 163, 61, 0.16);   /* best-window band, focus */
+  --teal-wash: rgba(14, 143, 118, 0.1);     /* "good" chips */
+  --coral-wash: rgba(240, 96, 63, 0.1);     /* "problem" chips */
+  --amber-soft: rgba(242, 163, 61, 0.18);   /* "caution" chips */
+  --axis: #cfc8b4;                          /* chart baseline */
+  --hero-text-shadow: 0 1px 12px rgba(6, 14, 11, 0.45); /* legibility on bright hero photos */
+  --wash-dawn: rgba(242, 163, 61, 0.22);    /* dawn light on a non-dawn photo */
+  --wash-dusk: rgba(40, 62, 120, 0.34);     /* dusk light on a non-dusk photo */
+  --focus: #1f6fd1;
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radius / shadow */
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --shadow-card: 0 8px 20px rgba(20, 30, 20, 0.12);
+  --shadow-soft: 0 4px 14px rgba(20, 30, 20, 0.05);
+
+  --gradient-warm: linear-gradient(155deg, var(--amber), var(--coral));
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+button, input, select { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 26px 40px 44px;
+}
+
+/* ---- Top bar ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+
+.brand .mark {
+  width: 40px; height: 40px; border-radius: 12px; flex: none;
+  background: var(--gradient-warm);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.brand .mark svg { width: 20px; height: 20px; color: #fff; }
+
+.brand .brand-name {
+  font-family: var(--font-display); font-weight: 700; font-size: 22px; margin: 0; white-space: nowrap;
+}
+
+nav.tabs {
+  display: flex; gap: 4px; background: var(--white);
+  border: 1px solid var(--card-border); padding: 5px; border-radius: var(--radius-md);
+}
+
+nav.tabs a {
+  padding: 9px 18px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 700; color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+
+nav.tabs a.active { background: var(--ink); color: #fff; }
+nav.tabs .narrow { display: none; }
+
+/* ---- Joe intro row (used wherever Joe "speaks") ---- */
+.joe-row { display: flex; align-items: center; gap: 22px; }
+
+/* Joe is the star: big, framed avatar (was 64px in the handoff). */
+.joe-bubble {
+  width: 128px; height: 128px; border-radius: 50%; overflow: hidden;
+  border: 4px solid var(--amber); flex-shrink: 0; box-shadow: var(--shadow-card);
+}
+
+.joe-bubble img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+
+.speech-bubble {
+  background: var(--white); border: 1px solid var(--card-border);
+  border-radius: 16px; padding: 16px 22px;
+  font-family: var(--font-display); font-size: 19px; font-weight: 600;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---- Section headings ---- */
+h2.section-title {
+  font-family: var(--font-display); font-size: 19px; font-weight: 700; margin: 0 0 16px;
+}
+
+footer.legal {
+  text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 34px;
+}
+
+/* ---- Score tiers (shared vocabulary across the app) ----
+   .tier-send-it  = 85+  (amber/coral)
+   .tier-solid    = 70+  (teal)
+   .tier-meh      = 50+  (slate)
+   .tier-skip     = <50  (sand)
+   The cutoffs live in one place: labelFor() in src/engine/score.ts, via tierFor().
+*/
+.tier-send-it { background: var(--gradient-warm); color: #fff; }
+.tier-solid   { background: var(--teal); color: #fff; }
+.tier-meh     { background: var(--slate); color: #fff; }
+.tier-skip    { background: var(--sand); color: var(--muted); }
+
+/* ---- Buttons (handoff: .btn / .btn-primary / .btn-secondary / .btn-next / .link-muted) ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; border-radius: 11px; padding: 14px 26px; font-size: 14.5px; font-weight: 800;
+  cursor: pointer; text-decoration: none; min-height: 44px;
+}
+.btn-primary { background: var(--gradient-warm); color: #1c1206; }
+.btn-secondary { background: var(--glass); color: #fff; border: 1px solid var(--glass-border); }
+.btn-outline { background: var(--white); color: var(--ink); border: 1px solid var(--card-border); }
+.btn-outline:hover { border-color: var(--sand); }
+.btn-danger { background: var(--white); color: var(--coral); border: 1px solid var(--card-border); }
+.btn-sm { padding: 9px 16px; font-size: 13.5px; min-height: 38px; border-radius: var(--radius-sm); }
+.btn-next { background: var(--ink); color: #fff; border: none; border-radius: 11px; padding: 14px 30px; font-size: 14.5px; font-weight: 800; cursor: pointer; min-height: 44px; }
+.btn-next[disabled] { background: var(--sand); color: var(--sand-ink); cursor: not-allowed; }
+.link-muted { color: var(--muted); font-weight: 700; font-size: 14.5px; background: none; border: none; cursor: pointer; text-decoration: none; padding: 10px 0; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .wrap { padding: 18px 16px 36px; }
+  .topbar { margin-bottom: 18px; }
+  .brand { gap: 8px; }
+  .brand .mark { width: 34px; height: 34px; border-radius: 10px; }
+  .brand .mark svg { width: 17px; height: 17px; }
+  .brand .brand-name { font-size: 18px; }
+  nav.tabs { padding: 4px; gap: 2px; }
+  nav.tabs a { padding: 8px 10px; font-size: 13px; }
+  .speech-bubble { font-size: 16px; padding: 13px 16px; }
+  .joe-row { gap: 14px; }
+  .joe-bubble { width: 88px; height: 88px; border-width: 3px; }
+}
+
+/* Phones: "How" instead of "How it works", and no Home tab (the logo already goes home);
+   four full tabs don't fit next to the logo below ~560px. */
+@media (max-width: 560px) {
+  nav.tabs .wide { display: none; }
+  nav.tabs .narrow { display: inline; }
+  nav.tabs .tab-home { display: none; }
+}
+
+@media (max-width: 420px) {
+  .topbar { gap: 8px; }
+  .brand .mark { width: 32px; height: 32px; }
+  .brand .brand-name { font-size: 16px; }
+  nav.tabs a { padding: 7px 8px; font-size: 12.5px; }
+}

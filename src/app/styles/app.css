@@ -1,0 +1,174 @@
+/* Activity detail (below its hero), Preferences and Settings: not in the handoff, so they're built from the same
+   tokens and components (cards, tier colours, Joe's speech bubble, photo cards). */
+
+.page-title { font-family: var(--font-display); font-size: 30px; font-weight: 700; margin: 0; line-height: 1.15; }
+.back-link { font-size: 13.5px; font-weight: 700; color: var(--muted); text-decoration: none; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.tiny { font-size: 12px; }
+.stack { display: grid; gap: 16px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.spread { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+.card {
+  background: var(--white); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft); padding: 22px;
+}
+.card h3 { font-family: var(--font-display); font-size: 18px; margin: 0; }
+.notice { padding: 14px 16px; border-radius: var(--radius-md); background: var(--white); border: 1px solid var(--card-border); font-size: 14px; }
+
+/* Tier chip (a score as a pill) */
+.tier-chip { display: inline-flex; align-items: center; gap: 8px; border-radius: 20px; padding: 5px 12px 5px 5px; font-weight: 800; font-size: 12.5px; }
+.tier-chip .num { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.9); color: var(--ink); display: grid; place-items: center; font-family: var(--font-display); font-size: 14px; }
+.tier-dot { width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 15px; flex: none; }
+
+/* Day verdict */
+.verdict { display: grid; gap: 14px; }
+.verdict-score { display: flex; align-items: baseline; gap: 12px; }
+.verdict-score .num { font-family: var(--font-display); font-size: 56px; font-weight: 800; line-height: 1; }
+.verdict-score .label { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+
+/* Reason chips: text in ink, colour + icon carry the meaning */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; padding: 5px 11px; border-radius: 20px; font-weight: 600; color: var(--ink); }
+.chip .ic { font-weight: 800; }
+.chip.good { background: var(--teal-wash); }
+.chip.good .ic { color: var(--teal); }
+.chip.bad { background: var(--coral-wash); }
+.chip.bad .ic { color: var(--coral); }
+.chip.caution { background: var(--amber-soft); }
+.chip.caution .ic { color: var(--ink); }
+.conf { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* Hourly chart */
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 11px; font-family: var(--font-body); }
+.lane-label { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 2px; font-weight: 600; }
+.lane-label strong { color: var(--ink); }
+.chart-tip {
+  position: absolute; z-index: 5; pointer-events: none; background: var(--white); border: 1px solid var(--card-border);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 10px 12px; font-size: 13px; width: 240px;
+}
+.chart-tip strong { font-family: var(--font-display); font-size: 17px; }
+details.table-view summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--muted); padding: 8px 0; }
+.table-scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { padding: 5px 10px; border-bottom: 1px solid var(--card-border); text-align: right; white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+
+/* Preferences */
+.prefs-nudge { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+.prefs-nudge a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.tuner { display: grid; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--card-border); }
+.tuner:last-child { border-bottom: 0; }
+.tuner-name { font-weight: 800; font-size: 15px; }
+.range { position: relative; height: 38px; }
+.range .track { position: absolute; left: 11px; right: 11px; top: 17px; height: 4px; border-radius: 4px; background: var(--card-border); }
+.range .ok { position: absolute; top: 15px; height: 8px; border-radius: 4px; background: var(--sand); }
+.range .ideal { position: absolute; top: 13px; height: 12px; border-radius: 6px; background: var(--gradient-warm); }
+.range input[type='range'] {
+  position: absolute; left: 0; top: 7px; width: 100%; height: 24px; margin: 0; background: none;
+  pointer-events: none; -webkit-appearance: none; appearance: none;
+}
+.range input[type='range']::-webkit-slider-runnable-track { background: none; height: 24px; }
+.range input[type='range']::-moz-range-track { background: none; }
+.range input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; pointer-events: auto; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--ink); cursor: grab; box-shadow: var(--shadow-soft);
+}
+.range input[type='range']::-moz-range-thumb { pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 2px solid var(--ink); cursor: grab; }
+.range input.is-ideal::-webkit-slider-thumb { background: var(--amber); border-color: var(--white); }
+.range input.is-ideal::-moz-range-thumb { background: var(--amber); border-color: var(--white); }
+.mini-days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.mini-day { flex: none; width: 42px; display: grid; justify-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.mini-day .tier-dot { width: 38px; height: 38px; font-size: 14px; }
+.mini-day .tier-dot.empty { background: var(--white); border: 1.5px dashed var(--sand); color: var(--muted); }
+
+/* Settings */
+.settings-item { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--card-border); }
+.settings-item:last-child { border-bottom: 0; }
+.settings-item img { width: 72px; height: 54px; object-fit: cover; border-radius: var(--radius-sm); }
+.settings-item .sub { font-size: 13px; color: var(--muted); }
+
+/* Account card (Settings): sign in with an emailed code */
+.signin-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+.signin-form label { flex: 1 1 240px; }
+.code-input { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.3em; max-width: 190px; }
+.signin-error { margin: 0; color: var(--coral); font-weight: 600; }
+.sync-badge { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: var(--sand); color: var(--ink); }
+.sync-badge.sync-synced { background: var(--teal-wash); color: var(--teal); }
+.sync-badge.sync-error, .sync-badge.sync-offline { background: var(--coral-wash); color: var(--coral); }
+
+@media (max-width: 720px) {
+  .card { padding: 18px; }
+  .verdict-score .num { font-size: 46px; }
+  .settings-item { grid-template-columns: 56px 1fr; }
+  .settings-item img { width: 56px; height: 44px; }
+  .settings-item .row { grid-column: 1 / -1; }
+}
+
+/* ---- Milt, Joe's Saint Bernard (motion per MOTION.md) ---- */
+.milt { position: relative; display: inline-block; flex: none; }
+.milt img { display: block; width: 100%; height: 100%; }
+.milt-tail {
+  position: absolute; background-repeat: no-repeat; background-size: 400% 100%;
+  animation: milt-wag 0.6s steps(4, jump-none) infinite;
+}
+@keyframes milt-wag { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+
+/* While Joe reads the reports, Milt sniffs the ground in place: a still painting can't walk
+   without gliding. Two sniffs (the nose dips, pivoting on his back feet), then a pause; each
+   sniff lifts a small puff of scent off the ground at his nose. */
+.milt-trail { position: absolute; z-index: 2; right: 6%; bottom: 64px; }
+.milt-trail .milt { width: 190px; height: 190px; }
+.milt-trail .milt img { transform-origin: 74% 92%; animation: milt-sniff 2.6s ease-in-out infinite; }
+.milt-trail::before, .milt-trail::after {
+  content: ''; position: absolute; z-index: 1; left: -3%; top: 70%; width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle, var(--white) 0%, transparent 65%); opacity: 0;
+  animation: milt-puff 2.6s ease-out infinite; pointer-events: none;
+}
+.milt-trail::before { animation-delay: 0.2s; }
+.milt-trail::after { animation-delay: 0.7s; }
+@keyframes milt-sniff {
+  0%, 46%, 100% { transform: none; }
+  10% { transform: rotate(-2deg); }
+  20% { transform: rotate(-0.5deg); }
+  30% { transform: rotate(-2deg); }
+}
+@keyframes milt-puff {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  8% { opacity: 0.38; }
+  36%, 100% { opacity: 0; transform: translate(-18px, -16px) scale(1.7); }
+}
+
+/* Hero cameos: the welcome (happy, wagging) and "Joe hit a snag" (tangled in his leash). */
+.milt-hero { position: absolute; z-index: 2; right: 6%; bottom: 64px; width: 220px; height: 220px; }
+
+/* A card with Milt beside the words: warnings, empty states, snow days. */
+.milt-card { display: flex; align-items: center; gap: 18px; }
+.milt-card h3 { margin-bottom: 4px; }
+.milt-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.milt-card--alert { border-color: var(--coral); background: linear-gradient(var(--coral-wash), var(--coral-wash)), var(--white); }
+
+@media (max-width: 720px) {
+  /* Phones: he sniffs under the score ring, smaller. */
+  .milt-trail { right: 4%; bottom: auto; top: 214px; }
+  .milt-trail .milt { width: 104px; height: 104px; }
+  .milt-trail::before, .milt-trail::after { width: 18px; height: 18px; }
+  /* Phones: the welcome Milt sits up in the open sky above Joe; the "snag" cameo has no free spot. */
+  .milt-hero { right: 4%; bottom: auto; top: 104px; width: 104px; height: 104px; }
+  .milt-hero--snag { display: none; }
+  .milt-card { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milt-tail, .milt-trail .milt img { animation: none; }
+  .milt-trail::before, .milt-trail::after { display: none; }
+}
+
+/* Plain reading pages (Privacy) */
+.prose { max-width: 680px; }
+.prose .lead { font-size: 17px; line-height: 1.6; margin: 10px 0 8px; }
+.prose h2 { font-family: var(--font-display); font-size: 20px; margin: 28px 0 6px; }
+.prose p { line-height: 1.6; margin: 0 0 10px; }

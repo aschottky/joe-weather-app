@@ -1,0 +1,137 @@
+/* "How it works" demos: animated HTML "videos" built from the app's own components.
+   Motion rules live in MOTION.md; this file only frames the stage and places the pieces. */
+
+.how-intro { max-width: 640px; color: var(--muted); line-height: 1.55; margin: 6px 0 34px; }
+.how-section { margin-bottom: 56px; }
+.how-section h2 { font-family: var(--font-display); font-size: 24px; margin: 0 0 6px; }
+
+/* Each demo: the stage, with its title, steps and play button beside it, so the steps and
+   their progress stay in view while it plays. The stage takes all the width it can, but never
+   more than fits on screen at once (it's 16:10), and stops growing at 1.3× its native size.
+   Stacked on narrow screens. */
+.demo {
+  margin: 0; display: grid; gap: 0 32px; align-items: start;
+  grid-template-columns: minmax(0, min(1040px, calc((100vh - 150px) * 1.6))) minmax(260px, 380px);
+  grid-template-columns: minmax(0, min(1040px, calc((100svh - 150px) * 1.6))) minmax(260px, 380px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "stage head" "stage nav";
+}
+.demo-head { grid-area: head; }
+.demo-head p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+.demo-stage {
+  grid-area: stage; position: relative; width: 100%; overflow: hidden; border-radius: var(--radius-lg);
+  background: var(--paper); border: 1px solid var(--card-border); box-shadow: var(--shadow-card);
+}
+.demo-canvas { position: absolute; top: 0; left: 0; transform-origin: top left; pointer-events: none; }
+.demo-scene { position: absolute; inset: 0; }
+
+.demo-nav { grid-area: nav; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.demo-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; width: 100%; }
+.demo-chapters button {
+  width: 100%; display: grid; grid-template-columns: 26px 1fr; gap: 7px 12px; align-items: center;
+  padding: 9px 12px 10px; border: 1px solid transparent; border-radius: var(--radius-md); background: none;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); text-align: left; cursor: pointer;
+}
+.demo-chapters button:hover { background: var(--white); }
+.demo-chapters .n {
+  grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; background: var(--sand); color: var(--ink);
+  display: grid; place-items: center; font-size: 12px; font-weight: 800;
+}
+.demo-chapters .label { line-height: 1.3; }
+.demo-chapters .bar { height: 4px; border-radius: 2px; background: var(--sand); overflow: hidden; }
+.demo-chapters .bar span { display: block; height: 100%; border-radius: inherit; background: var(--amber); }
+.demo-chapters button[aria-current='step'] { background: var(--white); border-color: var(--card-border); color: var(--ink); box-shadow: var(--shadow-soft); }
+.demo-chapters button[aria-current='step'] .n { background: var(--amber); }
+.demo-play {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 12px; margin-left: 12px;
+  border: none; border-radius: 19px; background: var(--ink); color: var(--white);
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.demo-play svg { width: 16px; height: 16px; }
+
+/* Meet Joe and Milt: every face and pose, with when it shows up */
+.how-lead { max-width: 640px; margin: 0 0 22px; color: var(--muted); line-height: 1.5; }
+.cast-h { font-family: var(--font-display); font-size: 18px; margin: 0 0 12px; }
+.cast-grid {
+  list-style: none; margin: 0 0 30px; padding: 0; max-width: 1032px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.cast-card {
+  display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center;
+  padding: 20px 16px 18px; background: var(--white); border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+}
+.cast-card .joe-bubble { margin-bottom: 4px; }
+.cast-card--milt { padding-top: 10px; }
+.cast-card h4 { margin: 0; font-family: var(--font-display); font-size: 17px; }
+.cast-card p { margin: 0; max-width: 260px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.cast-tier { font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; padding: 3px 10px; border-radius: 20px; }
+
+/* The finger */
+.demo-finger { position: absolute; width: 0; height: 0; z-index: 25; }
+.demo-finger .dot {
+  position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink); border: 3px solid var(--white); box-shadow: var(--shadow-card);
+}
+.demo-finger .ripple { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--amber); }
+
+/* Real components, placed on the 800×500 stage */
+.demo-joe { position: absolute; left: 40px; top: 30px; display: flex; align-items: center; gap: 18px; }
+.demo-joe .speech-bubble { font-size: 20px; padding: 14px 20px; }
+.demo-face { position: relative; flex: none; }
+.demo-face-top { position: absolute; inset: 0; }
+.demo-input { display: flex; align-items: center; min-height: 46px; font-size: 16px; }
+.demo-input .caret { display: inline-block; width: 2px; height: 20px; margin-left: 2px; background: var(--ink); }
+.demo-next { position: absolute; right: 40px; bottom: 26px; transition: opacity 0.3s; }
+.demo .day-card.sel { outline: 3px solid var(--ink); outline-offset: 2px; }
+.demo .tile { position: absolute; width: 170px; }
+.demo .score-ring { top: 26px; right: 28px; }
+.demo .setup-card { position: absolute; left: 40px; right: 40px; margin: 0; padding: 22px; }
+.demo .joe-tag { color: var(--amber); font-weight: 800; font-size: 13px; letter-spacing: 0.06em; }
+.demo .day-track { position: absolute; left: 28px; right: 28px; overflow: visible; padding: 0; }
+.demo .day-card { flex: 0 0 96px; }
+.demo .chips { flex-wrap: wrap; }
+
+.demo-dark { background: var(--ink); color: var(--white); }
+.demo-dark .joe-call-text { font-size: 28px; }
+.demo-results { position: absolute; left: 62px; right: 62px; background: var(--white); border: 1px solid var(--card-border); border-radius: var(--radius-md); box-shadow: var(--shadow-card); overflow: hidden; }
+.demo-results div { padding: 13px 16px; font-size: 15px; border-bottom: 1px solid var(--card-border); }
+.demo-results div:last-child { border-bottom: 0; }
+.demo-results strong { margin-right: 6px; }
+.demo-results .on { background: var(--amber-wash); }
+
+/* Scoring demo */
+.demo-factors { position: absolute; left: 40px; top: 100px; width: 430px; display: grid; gap: 16px; }
+.demo-factor .row1 { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.demo-factor .row1 strong { font-size: 15px; }
+.demo-factor .row1 .val { color: var(--muted); }
+.demo-factor .bar { height: 12px; border-radius: 6px; background: var(--sand); overflow: hidden; opacity: 0.9; }
+.demo-factor .bar span { display: block; height: 100%; border-radius: 6px; }
+.demo-note { position: absolute; left: 40px; width: 430px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.demo-alert {
+  position: absolute; left: 40px; top: 52px; padding: 8px 14px; border-radius: 20px;
+  background: var(--coral); color: var(--white); font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
+}
+
+/* Days demo: a small hero over the day strip */
+.demo-hero { position: absolute; left: 0; top: 0; right: 0; height: 300px; overflow: hidden; background: var(--ink); }
+.demo-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.demo-hero .scrim { position: absolute; inset: 0; background: linear-gradient(0deg, var(--scrim) 8%, var(--scrim-soft) 70%); }
+.demo-hero .call { position: absolute; left: 32px; right: 170px; bottom: 26px; color: var(--white); }
+.demo-hero .call .joe-row { gap: 14px; margin-bottom: 10px; }
+.demo-hero .joe-call-text { font-size: 24px; margin: 0; }
+
+/* The page's own layout on phones */
+@media (max-width: 900px) {
+  .demo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "stage" "nav"; }
+  .demo-head p { margin-bottom: 14px; }
+  .demo-nav { margin-top: 12px; gap: 12px; }
+}
+@media (max-width: 720px) {
+  .how-section h2 { font-size: 21px; }
+  .cast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cast-card { padding: 14px 10px; }
+  .cast-card .joe-bubble { width: 96px !important; height: 96px !important; }
+  .cast-card .milt { width: 124px !important; height: 124px !important; }
+  .demo-chapters button { padding: 7px 10px 8px; font-size: 13.5px; }
+}
